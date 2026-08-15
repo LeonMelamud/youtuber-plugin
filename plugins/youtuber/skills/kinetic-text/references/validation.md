@@ -16,14 +16,21 @@ S = np.abs(np.fft.rfft(np.stack([x[i*hop:i*hop+win]*np.hanning(win) for i in ran
 flux = np.maximum(0, np.diff(S, axis=0)).sum(1); flux = (flux-flux.mean())/flux.std()
 fe = sr/hop
 
+dur = len(x)/sr
 ac = np.correlate(flux, flux, 'full')[len(flux)-1:]
-ac[:int(0.30*fe)] = 0
-lo, hi = int(60/200*fe), int(60/60*fe)          # 60-200 BPM
+ac[:int(0.30*fe)] = 0                            # ignore lags under 0.30s
+lo, hi = int(60/200*fe), int(60/60*fe)           # search 60-200 BPM
 period = (lo + np.argmax(ac[lo:hi]))/fe
-print(f"{60/period:.1f} BPM")
 
-best = max(((np.arange(ph, dur, period)*fe).astype(int) for ph in np.arange(0, period, 0.01)),
-           key=lambda idx: flux[idx[idx < len(flux)]].mean())
+# phase = the grid offset whose beats best coincide with onsets;
+# its mean onset strength IS the confidence number.
+def grid_strength(ph):
+    idx = (np.arange(ph, dur, period)*fe).astype(int)
+    return flux[idx[idx < len(flux)]].mean()
+
+phase = max(np.arange(0, period, 0.01), key=grid_strength)
+strength = grid_strength(phase)
+print(f"{60/period:.1f} BPM   phase {phase:.2f}s   grid strength {strength:.2f}")
 ```
 
 **Read the grid strength, not just the BPM.** Under ~0.3 means there is no usable pulse — switch to event sync below. A confident number attached to weak evidence is how you end up locking words to silence.
