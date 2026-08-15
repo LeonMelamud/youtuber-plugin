@@ -66,6 +66,7 @@ Packaging comes before the script on purpose. Finding out a video isn't packagea
 | Brief | `script-writer` (writes the brief when none exists) |
 | Package | `hook-writer` + `thumbnail-concepts` |
 | Script | `script-writer` |
+| On-screen text, titles, word drops | `kinetic-text` |
 | Edit / render | route via `media-pipeline` — see below |
 | Metadata | `upload-metadata` |
 | Clips | `clip-selector` |
@@ -81,6 +82,9 @@ Three standing rules whenever those are used:
 
 1. **Hosted generation spends credits — ask before spending.**
 2. **Nothing gets published, uploaded or posted without explicit approval.** Producing a file is not publishing it.
+3. **Never overwrite a render.** Write `final_*_V<N+1>.mp4` — versions get compared, and the previous one is the ground truth for diff-based checks.
+4. **Delivering a file is not delivering the change.** When the asset is embedded somewhere — a deck, a site, a pipeline — the embedded copy is what the audience sees. Say so, and offer to swap it.
+5. **Ship a comparison with every video change.** A change confined to part of the runtime is invisible on playback; the viewer sees an unchanged opening and concludes nothing happened. See `kinetic-text`.
 3. **Hebrew or any RTL content:** read `hebrew-media-rules` *before* rendering. Failures surface at render time and burned captions can't be fixed after.
 
 ## Working files in the user's repo

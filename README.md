@@ -25,6 +25,7 @@ Restart the session. Skills appear namespaced as `youtuber:<skill>`, commands as
 | `/youtuber:package` | Two title/thumbnail/hook packages, scored, with a recommendation |
 | `/youtuber:script` | Full shootable script — timecodes, shot list, CTA placement, description draft |
 | `/youtuber:thumbnails` | Three visual directions + generation prompts + safe-zone check + the shot to capture |
+| `/youtuber:titles video.mp4` | Beat-synced word drops burned onto footage — measured, not eyeballed |
 | `/youtuber:metadata` | Copy-paste upload package — title, description, validated chapters, tags, cards, pinned comment |
 | `/youtuber:clips transcript.txt` | Ranked JSON of 25–55s Shorts with hooks, captions and vertical framing |
 | `/youtuber:retention` | Curve diagnosis → three ranked fixes, plus any rewatch spike handed to `clips` |
@@ -54,8 +55,8 @@ youtuber/
 ├── .claude-plugin/marketplace.json     single-plugin marketplace
 ├── plugins/youtuber/
 │   ├── .claude-plugin/plugin.json
-│   ├── commands/                       ideate · brief · package · script ·
-│   │                                   thumbnails · metadata · clips · retention
+│   ├── commands/                       ideate · brief · package · script · thumbnails ·
+│   │                                   titles · metadata · clips · retention
 │   └── skills/
 │       ├── channel-context/            positioning, pillars, non-negotiable rules
 │       ├── ideate/                     ranked on-pillar ideas, backlog refill
@@ -63,6 +64,8 @@ youtuber/
 │       ├── script-writer/              brief → shootable script, CTA placement
 │       │   └── templates/video-brief.md
 │       ├── thumbnail-concepts/         three directions, safe zones, image check
+│       ├── kinetic-text/               word drops: timing, words, design, validation
+│       │   └── references/             validation.md · repair-and-delivery.md
 │       ├── upload-metadata/            title, description, validated chapters, tags
 │       ├── clip-selector/              transcript → Shorts JSON + vertical framing
 │       │   └── references/n8n-longform-to-shorts.md

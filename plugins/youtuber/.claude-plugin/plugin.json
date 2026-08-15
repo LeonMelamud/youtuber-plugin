@@ -1,10 +1,12 @@
 {
   "name": "youtuber",
   "displayName": "YouTuber",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "releasedAt": "2026-08-15T00:00:00Z",
-  "description": "End-to-end YouTube production for a technical channel: ideation → brief → packaging (title/thumbnail/hook) → shootable script → upload metadata → Shorts → retention review. Carries the channel's editorial rules so every artifact ships receipted and on-pillar, and routes rendering to the media stack when it's available.",
-  "author": { "name": "Leo Melamud" },
+  "description": "End-to-end YouTube production for a technical channel: ideation → brief → packaging (title/thumbnail/hook) → shootable script → on-screen titles → upload metadata → Shorts → retention review. Carries the channel's editorial rules so every artifact ships receipted and on-pillar, and routes rendering to the media stack when it's available.",
+  "author": {
+    "name": "Leo Melamud"
+  },
   "license": "Proprietary",
   "keywords": [
     "youtube",
@@ -19,6 +21,9 @@
     "analytics",
     "metadata",
     "seo",
-    "n8n"
+    "n8n",
+    "titles",
+    "kinetic-text",
+    "motion-graphics"
   ]
 }
