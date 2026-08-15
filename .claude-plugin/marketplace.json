@@ -1,0 +1,14 @@
+{
+  "name": "youtube-studio",
+  "description": "YouTube production plugins for the Agentic Engineering channel",
+  "owner": { "name": "Leo Melamud" },
+  "plugins": [
+    {
+      "name": "youtuber",
+      "source": "./plugins/youtuber",
+      "description": "Idea → brief → packaging → script → Shorts, with the channel's editorial rules baked in",
+      "category": "content",
+      "keywords": ["youtube", "content", "script", "thumbnail", "hook", "shorts", "video"]
+    }
+  ]
+}
