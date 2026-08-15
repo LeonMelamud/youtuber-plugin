@@ -52,6 +52,12 @@ In automation mode (called from n8n or any pipeline), return **only** this JSON 
       "caption": "Week 3 was 4x week 1 and nobody wrote more code. Full breakdown in the long-form.",
       "hashtags": ["#aiengineering", "#claudecode", "#devtools"],
       "b_roll_cue": "cost graph, spike centred",
+      "framing": {
+        "crop_bias": "left",
+        "caption_y_px": 1420,
+        "croppable": true,
+        "note": "talking head, no essential screen detail"
+      },
       "rationale": "Opens on a number that shouldn't be true, resolves with the cause inside 40s."
     }
   ],
@@ -62,6 +68,41 @@ In automation mode (called from n8n or any pipeline), return **only** this JSON 
 ```
 
 When a human asks conversationally, present the same data as a readable table plus the rationale, and offer the JSON on request.
+
+## Vertical framing and caption placement
+
+A clip that reads perfectly in the transcript still fails if the reframe puts the subject or the captions under the Shorts player's own UI. Canvas is **1080×1920**.
+
+| Zone | Reservation | What sits there |
+|---|---|---|
+| **Right rail** | ~150 px | Like, dislike, comment, share, the rotating channel avatar |
+| **Bottom band** | ~350–450 px | Channel handle, title, description, the "Subscribe" chip |
+| **Top band** | ~120 px | Search and menu affordances |
+
+Practical consequences for every clip returned:
+
+- **Burned captions belong in the middle third**, roughly 300–500 px above the bottom edge — high enough to clear the metadata band, low enough not to cover the face. Never bottom-anchored; that's where the platform draws its own text.
+- **Subject-safe crop is left-of-centre.** The right rail eats the right edge, so a centred crop of a talking head puts the face under the buttons. Bias the reframe left.
+- **The overlay hook goes upper-middle**, below the top band and above the subject.
+- If the source moment has essential on-screen detail (a terminal line, a graph label) that can't survive a 9:16 crop, say so in the clip's entry. Some strong moments are simply not croppable — a letterboxed 16:9 panel inside the vertical frame is the fallback, and it costs completion rate, so only propose it when the visual *is* the point.
+
+These reservations are measured from the rendered player, not published by YouTube. Treat them as conservative floors.
+
+## Producing the clips, not just selecting them
+
+Selection is this skill's job; cutting is not. When the user wants the actual files and the session exposes media tooling, hand off rather than reinventing:
+
+| Need | Route to |
+|---|---|
+| Cut, reframe, caption, colour, filler-word removal from real footage | the `video-use` route in `media-pipeline` |
+| Burned captions on an existing cut | the `embedded-captions` route |
+| Vertical short-form output in both 9:16 and 16:9 | the `yuv-viral-video` route |
+| A lower-third, animated quote or alpha overlay for the clip | the `motion-graphics` route |
+| Checking a rendered clip before it ships | the `generated-video-qa` skill |
+
+Use whatever these are named in the current session; if none are present, return the JSON and the FFmpeg-ready timestamps and say the cutting step is manual.
+
+**If the source audio is Hebrew, read `hebrew-media-rules` before any caption is burned.** Hebrew word-level transcription is materially worse than English across every engine, and burned captions cannot be fixed after the render — the transcript needs a corrections pass and human approval first. This applies to the local-community pieces the channel occasionally ships.
 
 ## Notes for the pipeline
 

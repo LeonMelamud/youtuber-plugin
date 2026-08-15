@@ -56,16 +56,32 @@ Package *before* filming: if you can't write a title and thumbnail worth clickin
 
 ## Standing order of operations
 
-**Brief → package → script → shoot → edit → transcript → clips.**
+**Idea → brief → package → script → shoot → edit → metadata → publish → clips → review.**
 
 Packaging comes before the script on purpose. Finding out a video isn't packageable saves the whole shoot.
 
 | Stage | Skill |
 |---|---|
+| Idea | `ideate` |
 | Brief | `script-writer` (writes the brief when none exists) |
 | Package | `hook-writer` + `thumbnail-concepts` |
 | Script | `script-writer` |
+| Edit / render | route via `media-pipeline` — see below |
+| Metadata | `upload-metadata` |
 | Clips | `clip-selector` |
+| Review, a week later | `retention-analyst` → feeds back into `ideate` |
+
+The loop closes: a retention spike is a video idea, and `retention-analyst` hands its findings to `ideate`. A channel that doesn't run the review step makes the same mistake twelve times.
+
+## Media tooling
+
+This plugin writes and decides; it does not render. When footage, images, captions or audio need to be produced and the session exposes media tooling, route through the `media-pipeline` skill rather than improvising a pipeline. Common routes: `video-use` for real footage, HyperFrames for generated visuals, `motion-graphics` for overlays, `embedded-captions` for burn-in, `generated-video-qa` to check a render, and an image model (`magnific` or equivalent) for thumbnails.
+
+Three standing rules whenever those are used:
+
+1. **Hosted generation spends credits — ask before spending.**
+2. **Nothing gets published, uploaded or posted without explicit approval.** Producing a file is not publishing it.
+3. **Hebrew or any RTL content:** read `hebrew-media-rules` *before* rendering. Failures surface at render time and burned captions can't be fixed after.
 
 ## Working files in the user's repo
 

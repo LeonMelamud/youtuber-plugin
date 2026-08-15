@@ -22,8 +22,25 @@ Then get the hook from the `hook-writer` skill. The hook fixes the video's promi
 1:00–?      BODY          3–5 beats. One idea each. See below.
             THE FAILURE   30–60s: what you tried that didn't work, and why.
             PAYOFF        The receipt. Numbers on screen, artifact linked.
-final 20s   ONE CTA       A single ask, tied to the content.
+            ONE CTA       A single ask, placed at the value peak. See below.
+final 20s   END SCREEN    Room for the card. Not a second ask.
 ```
+
+## Where the one CTA goes
+
+The channel runs **one** ask per video. That rule doesn't change — its placement does.
+
+Put it at the **value-delivery peak, roughly 60–75% of runtime**: the moment immediately after the receipt lands, when the promise made in the hook has visibly been paid. That's where the viewer is thinking "that was worth it," and it converts materially better than an end-of-video ask, which only reaches the viewers who were going to subscribe anyway.
+
+Rules that follow from that:
+
+- **One sentence.** A CTA long enough to break the flow shows up as a cliff in the retention curve. A short one shows up as a ripple.
+- **Tied to the content, never generic.** "If you're the person who has to answer for the agent bill, this channel is that job" — not "smash subscribe".
+- **Never both mid and end.** Two asks is the failure mode; the end screen is a *location*, not a second CTA. If the ask is mid-video, the outro just names the artifact.
+- **Never before the payoff.** Asking for a subscription before the receipt is asking on credit.
+- Mark the CTA's timecode explicitly in the script so `retention-analyst` can check the curve at that exact second afterwards.
+
+For Shorts: no spoken CTA at all. It costs completion, and completion is the ranking signal.
 
 ## Body beats
 
@@ -76,6 +93,15 @@ ALWAYS use this exact template:
 ## Flags
 - [anything that needs the author's judgment before shooting]
 ```
+
+## Handing off to production
+
+The script ends at "shootable". When the user moves to footage and the session exposes media tooling, route rather than improvise — see `media-pipeline` for the current map. In short: real footage that needs cutting, filler-word removal and captions goes to `video-use`; generated visuals and animated overlays go to HyperFrames; a lower-third or animated quote is the `motion-graphics` route; a rendered cut gets checked with `generated-video-qa`.
+
+Two things the script itself must carry for that handoff to work:
+
+- **Mark every on-screen text cue with its intended position**, not just its wording. "TEXT ON SCREEN: `63%` (upper third, clear of the lower band)" — captions and lower-thirds collide with burned text otherwise, and that's discovered at render time.
+- **Note the language.** If the piece is Hebrew, `hebrew-media-rules` must be read before anything is rendered — RTL failures surface at render, not at author time, and burned captions can't be fixed afterwards.
 
 ## Failure modes to avoid
 
