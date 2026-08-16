@@ -1,5 +1,7 @@
 # YouTube Studio
 
+![YouTube Studio](assets/banner.jpg)
+
 A Claude Code plugin that runs a technical YouTube channel end to end — idea to published video to derived Shorts — plus the channel's own working content.
 
 This repo is two things at once:
